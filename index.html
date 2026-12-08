@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="arena-game" content="dolmus">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141518">
 <meta name="description" content="Sarı dolmuşu low-poly İstanbul sokaklarında sür: el sallayan yolcuları al, duraklarında indir, ücret ve bahşiş kazan. 8 vardiya, tarayıcıda ücretsiz. / Drive a yellow dolmuş minibus through a low-poly Istanbul, free in your browser.">
 <link rel="canonical" href="https://furkiozknn.github.io/dolmus/">
@@ -421,6 +421,11 @@ a.btn { text-decoration: none; }
   background: rgba(255,255,255,0.7);
   z-index: 1;
 }
+/* star-threshold ticks light up once reached; the bar flashes briefly when a new star is earned (off with reduced motion) */
+.bar u.got { background: var(--c-yellow); box-shadow: 0 0 4px var(--c-yellow); }
+.bar.starflash { animation: starFlash 0.8s ease-out; }
+@keyframes starFlash { 0% { box-shadow: 0 0 0 0 rgba(250,204,21,0.95); } 100% { box-shadow: 0 0 0 9px rgba(250,204,21,0); } }
+html[data-arena-reduced-motion] .bar.starflash { animation: none; }
 
 #topbar .btns {
   margin-left: auto;
@@ -2598,7 +2603,7 @@ const EASE = {
 const his = (() => {
   const tweens = new Set();
   let stopT = 0, olcek = 1, travma = 0;
-  const reduce = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || (window.Arena && Arena.settings && Arena.settings.motion === false); } catch (e) { return false; } };
+  const reduce = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches || (window.Arena && Arena.settings && Arena.settings.reducedMotion === true); } catch (e) { return false; } };
   const api = {
     EASE,
     tween(obj, hedef, sure = 0.3, ease = 'outCubic') {
@@ -2709,7 +2714,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test 
     </div>
     <div class="stat"><small data-i="level"></small><b id="stLevel">1</b></div>
     <div class="stat"><small><svg class="ic"><use href="#i-clock"/></svg><span data-i="shift"></span></small><b id="stClock">4:00</b></div>
-    <div class="stat fare"><small><svg class="ic"><use href="#i-coin"/></svg><span data-i="fares"></span></small><b id="stFare">0 / 100</b><div class="bar" id="fareBar"><i></i><u style="left:50%"></u><u style="left:75%"></u></div></div>
+    <div class="stat fare"><small><svg class="ic"><use href="#i-coin"/></svg><span data-i="fares"></span></small><b id="stFare">0 / 100</b><div class="bar" id="fareBar"><i></i><u style="left:50%"></u><u style="left:75%"></u><u style="left:calc(100% - 2px)"></u></div></div>
     <div class="stat"><small><svg class="ic"><use href="#i-person"/></svg><span data-i="seats"></span></small><b id="stSeats">0/12</b></div>
     <div class="stat" style="min-width:84px"><small><svg class="ic"><use href="#i-dent"/></svg><span data-i="dents"></span></small><div class="bar dent" id="dentBar"><i></i></div></div>
     <div class="btns">
@@ -2747,7 +2752,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test 
       <text x="74.6" y="44.5" text-anchor="middle" dominant-baseline="middle" fill="#FFC83B" font-size="7.5" font-family="'Space Grotesk',sans-serif" font-weight="700">60</text>
       <polygon id="spNeedle" points="50,11 46.5,21.5 53.5,21.5" fill="#B8261C" stroke="#FFC83B" stroke-width=".8" transform="rotate(-135 50 50)"/>
     </svg>
-    <div><b id="spVal">0</b><small>KM/S</small></div>
+    <div><b id="spVal">0</b><small data-i="spUnit">KM/S</small></div>
   </div>
   <div id="floaters"></div><div id="bubbles"></div>
   <div id="touch">
@@ -2828,9 +2833,9 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test 
     <div class="card">
       <div class="route-levha">
         <span class="rivet tl"></span><span class="rivet tr"></span>
-        <div class="levha-sub">İSTANBUL ŞEHİR İÇİ DOLMUŞ HATTI</div>
+        <div class="levha-sub" data-i="levhaSub">İSTANBUL ŞEHİR İÇİ DOLMUŞ HATTI</div>
         <div class="levha-main">KADIKÖY — BOSTANCI</div>
-        <div class="levha-slogan">★ MÂŞÂALLÂH · TEK RAKİBİM THY ★</div>
+        <div class="levha-slogan" data-i="levhaSlogan">★ MÂŞÂALLÂH · TEK RAKİBİM THY ★</div>
         <span class="rivet bl"></span><span class="rivet br"></span>
       </div>
 
@@ -2857,7 +2862,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test 
 
   <section class="screen dim" id="sPause" role="dialog" aria-modal="true">
     <div class="card">
-      <div class="levha-mini"><span>VARDİYA MOLA</span></div>
+      <div class="levha-mini"><span data-i="signPause">VARDİYA MOLA</span></div>
       <div class="h2row"><img class="f3d face" data-src="assets/3d/sofor-yuz.webp" alt="" hidden><h2 data-i="paused"></h2></div>
       <div class="col">
         <button class="btn primary" id="bResume"><svg class="ic fill"><use href="#i-play"/></svg><span data-i="resume"></span></button>
@@ -2870,7 +2875,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test 
 
   <section class="screen dim" id="sSettings" role="dialog" aria-modal="true">
     <div class="card">
-      <div class="levha-mini"><span>KOKPİT & SİGORTA PANELİ</span></div>
+      <div class="levha-mini"><span data-i="signSet">KOKPİT & SİGORTA PANELİ</span></div>
       <div class="h2row"><img class="f3d face" data-src="assets/3d/turist-yuz.webp" alt="" hidden><h2 data-i="settings"></h2></div>
       <div class="set">
         <label for="rMaster" data-i="master"></label><input type="range" id="rMaster" min="0" max="100"><output id="oMaster"></output>
@@ -2890,7 +2895,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test 
 
   <section class="screen dim" id="sNews" role="dialog" aria-modal="true" aria-labelledby="newsTitle">
     <div class="card">
-      <div class="levha-mini"><span>GÜNCELLEME NOTLARI</span></div>
+      <div class="levha-mini"><span data-i="signNews">GÜNCELLEME NOTLARI</span></div>
       <div class="h2row"><img class="f3d face" data-src="assets/3d/ogrenci-yuz.webp" alt="" hidden><h2 id="newsTitle" data-i="news"></h2></div>
       <p class="vtag" data-i="verTag"></p>
       <h3 data-i="newsH"></h3>
@@ -2906,8 +2911,8 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test 
   <section class="screen dim" id="sEnd" role="dialog" aria-modal="true">
     <div class="card receipt" style="position:relative">
       <div class="receipt-header">
-        <div class="receipt-seal">★ İSTANBUL DOLMUŞÇULAR ESNAF ODASI ★</div>
-        <div class="receipt-sub">GÜNLÜK HESAP PUSULASI &middot; VARDİYA RAPORU</div>
+        <div class="receipt-seal" data-i="sealTitle">★ İSTANBUL DOLMUŞÇULAR ESNAF ODASI ★</div>
+        <div class="receipt-sub" data-i="sealSub">GÜNLÜK HESAP PUSULASI · VARDİYA RAPORU</div>
       </div>
       <div class="driver3d"><img class="f3d" data-src="assets/3d/sofor-yuz.webp" alt="" hidden></div>
       <div class="mascot hidden" id="mascot"><img id="mascotImg" alt="Kadıköy Kedisi" width="84" height="84"></div>
@@ -2931,7 +2936,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test 
 
   <section class="screen dim" id="sRoute" role="dialog" aria-modal="true" aria-labelledby="hatTitle">
     <div class="card hat">
-      <div class="levha-mini"><span>HAT USTASI · GÜZERGÂH LEVHASI</span></div>
+      <div class="levha-mini"><span data-i="signHat">HAT USTASI · GÜZERGÂH LEVHASI</span></div>
       <div class="h2row"><img class="f3d face" data-src="assets/3d/esnaf-yuz.webp" alt="" hidden><h2 id="hatTitle" data-i="hatTitle"></h2><img class="f3d face" data-src="assets/3d/nine-yuz.webp" alt="" hidden></div>
       <p class="how" id="hatLv"></p>
       <p class="sub" data-i="hatSub"></p>
@@ -3006,12 +3011,14 @@ const STR = {
     keysHelp: 'P / Esc duraklat · M müzik · X efekt · L dil · N harita · H korna · Boşluk dur / kapı',
     keysHelpTouch: 'Üst çubuk: duraklat, ses, dil · KAPI düğmesi dur / kapı · KORNA düğmesi korna',
     pGas: 'GAZ', pBrake: 'FREN', pDoor: 'KAPI', pHorn: 'KORNA', aGas: 'Gaz', aBrake: 'Fren', aDoor: 'Kapı', aHorn: 'Korna',
-    aPedal: 'Gaz / Fren', pedalMode: 'Pedal', pedSlider: 'Kaydırıcı', pedSep: 'Ayrı',   // unified mobile pedal
+    aPedal: 'Gaz / Fren', pedalMode: 'Pedal', pedSlider: 'Kaydırıcı', pedSep: 'Ayrı',
+    spUnit: 'KM/S', levhaSub: 'İSTANBUL ŞEHİR İÇİ DOLMUŞ HATTI', levhaSlogan: '★ MÂŞÂALLÂH · TEK RAKİBİM THY ★', signPause: 'VARDİYA MOLA', signSet: 'KOKPİT & SİGORTA PANELİ', signNews: 'GÜNCELLEME NOTLARI',
+    sealTitle: '★ İSTANBUL DOLMUŞÇULAR ESNAF ODASI ★', sealSub: 'GÜNLÜK HESAP PUSULASI · VARDİYA RAPORU', signHat: 'HAT USTASI · GÜZERGÂH LEVHASI', mascotAlt: 'Kadıköy Kedisi',   // unified mobile pedal
     retry: 'Tekrar dene', next: 'Sonraki seviye', nextShift: 'Sonraki vardiya', playAgain: 'Tekrar oyna',
     level: 'Seviye', shift: 'Vardiya', fares: 'Hasılat', seats: 'Koltuk', dents: 'Hasar', pause: 'Duraklat', sound: 'Ses', tl: 'TL',
     bestLine: 'En iyi: {0} TL · {1}/24 yıldız · Sonsuz: {2} TL', bestNone: 'Henüz rekor yok.',
-    news: 'Yenilikler', verTag: 'v2.1 · Kasım 2026', others: 'Diğer oyunlar', newsH: 'Bu güncellemede',
-    newsList: ['Yenilikler penceresi ve sürüm etiketi (bu ekran).', 'Yerel rekor tablosu: en iyi 5 vardiyan bu cihazda saklanır.', 'Rozetler: kusursuz vardiya, üç yıldız, ıslak yol ustası, günün vardiyası ve hat veteranı.', 'Açılış ekranında "Diğer oyunlar" bağlantısı; Türkçe sayfa açıklaması, paylaşım kartı ve 404 sayfası.'],
+    news: 'Yenilikler', verTag: 'v2.2 · Aralık 2026', others: 'Diğer oyunlar', newsH: 'Bu güncellemede',
+    newsList: ['Ses ayarların (sessiz, müzik, efekt) artık sayfayı yenileyince korunuyor.', 'Duraklatma menüsünden açılan Ayarlar\'da Esc / P artık vardiyaya değil duraklatma menüsüne döner.', 'Tabelalar, vardiya fişi ve hız göstergesi İngilizce dilinde de çevriliyor.', 'Yeni rozetler dil değişince vardiya özetinde kaybolmuyor; kesintide dokunmatik kontroller takılı kalmıyor.'],
     boardH: 'En iyi 5 vardiya', boardNone: 'Henüz kayıtlı vardiya yok. Bir vardiyayı yıldızla bitir, burada görünsün.', badgesH: 'Rozetler', badgeNew: 'Yeni rozet: {0}',
     bgClean: 'Kusursuz vardiya', bgCleanD: 'Çarpışma, kırmızıda geçme ve sert fren olmadan yıldız al', bg3: 'Üç yıldız', bg3D: 'Bir vardiyayı 3 yıldızla bitir',
     bgRain: 'Islak yol ustası', bgRainD: 'Yağmurlu bir seviyeyi (3, 5 ya da 8) çarpmadan bitir', bgDaily: 'Günün vardiyası', bgDailyD: 'Günün Meydan Okuması\'nı bitir',
@@ -3037,6 +3044,7 @@ const STR = {
     vipSpawn: 'VIP yolcu bekliyor: {0}', jamOn: 'Ana caddede trafik kilitlendi!', jamOff: 'Trafik açıldı.', rainOn: 'Yağmur başladı: yol kaygan.', rainOff: 'Yağmur dindi.',
     vanOn: 'Teslimat kamyoneti şeridi kapattı.', tramBell: 'Tramvay geliyor!', wrecked: 'Dolmuş perte çıktı!',
     fareAdd: '+{0}', tipAdd: '+{0} TL bahşiş',
+    hintBoard: 'Koltuk çipindeki rakam, yolcunun ineceği durağın numarasıdır.', hintPatience: 'Çip çubuğu kırmızıya döndü: yolcu sabırsızlanıyor, bahşiş azalır.', hintChain: 'Ücret koltuktan koltuğa geçip sana ulaşır. Paralar gelmeden kalkma, bahşiş kaybolur.', starUp: '{0}. yıldız tamam!',
     endClear: 'Vardiya bitti', endFail: 'Hedefe ulaşamadın', endWreck: 'Dolmuş hurdaya döndü', endWin: 'Tebrikler, usta!', endEndless: 'Sonsuz mod bitti',
     subClear: 'Harika sürüş!', subFail: 'Yarım yıldız bile yok: tekrar dene.', subWreck: 'Hasar yüzde 100’e ulaştı.', subWin: '8 vardiyayı bitirdin. Şehir senin.', subEndless: 'Toplam hasılat: {0} TL',
     sFares: 'Ücretler', sTips: 'Bahşişler', sPen: 'Cezalar', sNet: 'Net hasılat', sPass: 'Taşınan yolcu', sDent: 'Hasar', sTotal: 'Toplam', sWave: 'Vardiya',
@@ -3101,12 +3109,14 @@ const STR = {
     keysHelp: 'P / Esc pause · M music · X effects · L language · N map · H horn · Space stop / door',
     keysHelpTouch: 'Top bar: pause, sound, language · DOOR button stop / door · HORN button horn',
     pGas: 'GAS', pBrake: 'BRAKE', pDoor: 'DOOR', pHorn: 'HORN', aGas: 'Gas', aBrake: 'Brake', aDoor: 'Door', aHorn: 'Horn',
-    aPedal: 'Gas / Brake', pedalMode: 'Pedal', pedSlider: 'Slider', pedSep: 'Separate',   // unified mobile pedal
+    aPedal: 'Gas / Brake', pedalMode: 'Pedal', pedSlider: 'Slider', pedSep: 'Separate',
+    spUnit: 'KM/H', levhaSub: 'ISTANBUL CITY DOLMUŞ LINE', levhaSlogan: '★ MASHALLAH · ONLY RIVAL: TURKISH AIRLINES ★', signPause: 'SHIFT BREAK', signSet: 'COCKPIT & FUSE PANEL', signNews: 'PATCH NOTES',
+    sealTitle: '★ ISTANBUL DOLMUŞ DRIVERS GUILD ★', sealSub: 'DAILY ACCOUNT SLIP · SHIFT REPORT', signHat: 'ROUTE MASTER · ROUTE SIGN', mascotAlt: 'The Kadıköy Cat',   // unified mobile pedal
     retry: 'Try again', next: 'Next level', nextShift: 'Next shift', playAgain: 'Play again',
     level: 'Level', shift: 'Shift', fares: 'Fares', seats: 'Seats', dents: 'Dents', pause: 'Pause', sound: 'Sound', tl: 'TL',
     bestLine: 'Best: {0} TL · {1}/24 stars · Endless: {2} TL', bestNone: 'No record yet.',
-    news: "What's new", verTag: 'v2.1 · November 2026', others: 'More games', newsH: 'In this update',
-    newsList: ["What's new window and a version tag (this screen).", 'Local leaderboard: your 5 best shifts are kept on this device.', 'Badges: flawless shift, three stars, wet-road master, daily shift and line veteran.', 'A "More games" link on the title screen; a proper page description, share card and 404 page.'],
+    news: "What's new", verTag: 'v2.2 · December 2026', others: 'More games', newsH: 'In this update',
+    newsList: ['Your sound settings (mute, music, effects) are now kept after a reload.', "Esc / P in Settings opened from the pause menu now goes back to the pause menu instead of resuming the shift.", 'The signs, the shift receipt and the speedometer unit are now translated in English.', 'New badges no longer vanish from the shift summary when you switch language; touch controls no longer stick after an interruption.'],
     boardH: '5 best shifts', boardNone: 'No shifts recorded yet. Finish a shift with a star and it shows up here.', badgesH: 'Badges', badgeNew: 'New badge: {0}',
     bgClean: 'Flawless shift', bgCleanD: 'Earn a star with no crashes, red lights or hard braking', bg3: 'Three stars', bg3D: 'Finish a shift with 3 stars',
     bgRain: 'Wet-road master', bgRainD: 'Finish a rainy level (3, 5 or 8) without a crash', bgDaily: 'Shift of the day', bgDailyD: 'Finish the daily challenge',
@@ -3132,6 +3142,7 @@ const STR = {
     vipSpawn: 'VIP waiting at {0}', jamOn: 'Traffic jam on the main street!', jamOff: 'Traffic is moving again.', rainOn: 'Rain started: slippery road.', rainOff: 'The rain eased.',
     vanOn: 'A delivery van blocks the lane.', tramBell: 'Tram coming!', wrecked: 'The dolmuş is wrecked!',
     fareAdd: '+{0}', tipAdd: '+{0} TL tip',
+    hintBoard: 'The number on a seat chip is the stop that rider wants.', hintPatience: 'The chip bar turned red: the rider is losing patience and the tip shrinks.', hintChain: 'Fares pass from seat to seat to you. Wait for the coins before driving off or the tips are lost.', starUp: 'Star {0} earned!',
     endClear: 'Shift complete', endFail: 'Target missed', endWreck: 'Dolmuş wrecked', endWin: 'Congratulations, driver!', endEndless: 'Endless mode over',
     subClear: 'Great driving!', subFail: 'Not even one star: try again.', subWreck: 'Dent meter hit 100%.', subWin: 'You finished all 8 shifts. The city is yours.', subEndless: 'Total fares: {0} TL',
     sFares: 'Fares', sTips: 'Tips', sPen: 'Penalties', sNet: 'Net fares', sPass: 'Passengers carried', sDent: 'Damage', sTotal: 'Total', sWave: 'Shift',
@@ -3199,9 +3210,9 @@ const fmt = n => Math.round(Number.isFinite(Number(n)) ? Number(n) : 0).toLocale
 // ---------------------------------------------------------------- settings / save (all in try/catch)
 const KEY_SET = 'arena.dolmus.settings', KEY_SAVE = 'arena.dolmus.save';
 const isPhone = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent) || (matchMedia && matchMedia('(pointer:coarse)').matches && Math.min(screen.width, screen.height) < 800);
-const settings = { master: 0.8, music: 0.6, sfx: 0.8, lang: String(navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en', quality: isPhone ? 'low' : 'high', qualityManual: false, mapRot: true, mobileUnifiedPedal: true };   // mobileUnifiedPedal: touch gas/brake as one vertical slider (false = the two separate pedals)
+const settings = { master: 0.8, music: 0.6, sfx: 0.8, lang: String(navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en', quality: isPhone ? 'low' : 'high', qualityManual: false, mapRot: true, mobileUnifiedPedal: true, musicOn: true, sfxOn: true, mute: false };   // mobileUnifiedPedal: touch gas/brake as one vertical slider (false = the two separate pedals)
 function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
-function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
+function lsSet(k, v) { if (FLAG.auto || (window.Arena && Arena.quiet)) return; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }   // ?auto / ?nosave / ?demo never touch the player's save
 (function loadSettings() {
   const s = lsGet(KEY_SET);
   if (s && typeof s === 'object') for (const k of Object.keys(settings)) if (s[k] !== undefined) settings[k] = s[k];
@@ -3321,7 +3332,9 @@ const AUD = (() => {
   }
   function sched() {
     if (!ctx || ctx.state !== 'running') return;
-    while (nextT < ctx.currentTime + 0.25) { playStep(step % 64, nextT); step++; nextT += STEPDUR; }
+    if (nextT < ctx.currentTime - 0.5) nextT = ctx.currentTime + 0.05;   // timers were throttled (background tab): skip the missed steps instead of firing them all at once
+    const audible = !settings.mute && settings.musicOn && settings.master > 0.001 && settings.music > 0.001;   // silent music: keep the clock, build no oscillators
+    while (nextT < ctx.currentTime + 0.25) { if (audible) playStep(step % 64, nextT); step++; nextT += STEPDUR; }
   }
   function playStep(i, t0) {
     const bar = i >> 3, st = i & 7;
@@ -4648,7 +4661,7 @@ function buildWorldGeometry(stage) {
 }
 
 // ---------------------------------------------------------------- simulation state
-const HOOK = { toast() { }, float() { }, bubble() { }, snd() { }, shake() { }, hurt() { }, levelEnd() { } };
+const HOOK = { toast() { }, float() { }, bubble() { }, snd() { }, shake() { }, hurt() { }, buzz() { }, levelEnd() { } };
 /** arena-kit "reduce motion": no camera shake, a soft hurt vignette, markers stop pulsing. Read live (visual layer only, the sim never reads it). */
 const calm = () => !!(window.Arena && Arena.settings && Arena.settings.reducedMotion);
 const CAR_COLS = [0xd94f4f, 0x3d7fc4, 0xe8e2d0, 0x39393f, 0x7a9d5a, 0xe0a030, 0x8c8f99, 0xf2f2f2, 0x7a4fb5, 0x2f9e9a, 0xe27b3b];
@@ -4689,7 +4702,7 @@ const CH_KEYS = Object.keys(CHANNELS);
 const HAT_ON = 1.6, HAT_OFF = 0.8;                  // stop spawn-timer speed on / off the chosen route
 const MOOD_PAT = { like: 1.15, dislike: 0.8 }, MOOD_DRAIN = { like: 0.8, dislike: 1.25 };
 const FUEL_TL_M = 0.06, IDLE_TL_S = 0.25;           // route profit: fuel per metre driven, cost per second idling in traffic
-const KEY_HAT = 'dolmus.hat';                        // { [level id]: { profit, stops: [keys], ch } } best route per level
+const KEY_HAT = 'arena.dolmus.hat', KEY_HAT_OLD = 'dolmus.hat';                        // { [level id]: { profit, stops: [keys], ch } } best route per level
 let PLAN = { stops: [], ch: 'off' };                 // the player's current choice (kept between shifts)
 const planFits = lv => !!lv && !lv.endless && lv.id >= 2;   // level 1 (coached) and endless shifts keep the classic rules
 /** stop keys of a level in route order (same as makeStops) */
@@ -4812,7 +4825,7 @@ function updateCar(c, dt) {
     if (c.v < 0.02 && vt === 0) c.v = 0;
     c.s += c.v * dt;
     // stuck breaker
-    if (c.v < 0.3 && gap < 8 && c.gapKind === 'car' || c.gapKind === 'ped') c.stuck += dt; else c.stuck = 0;
+    if (c.v < 0.3 && gap < 8 && (c.gapKind === 'car' || c.gapKind === 'ped')) c.stuck += dt; else c.stuck = 0;
     if (c.stuck > 14) { c.ghost = 4; c.stuck = 0; }
     if (c.ghost > 0) c.ghost -= dt;
     // scheduled stops
@@ -5159,7 +5172,7 @@ function finishBoard(p) {
   const seat = { shirt: p.shirt, skin: p.skin, dest, vip: p.vip, dist, boardT: SIM.t, expT, smooth: true, ridePat: p.patMax * 0.9 + expT * 0.6, ridePatMax: p.patMax * 0.9 + expT * 0.6, scale: p.scale, missedPass: false, seatIdx: freeSeatIdx(), ptype: p.ptype || 'commuter', any: !p.vip && SIM.lv.id >= 2 && CR() < 0.34 };
   seat.mood = p.vip ? '' : moodOf(seat.ptype);   // how this rider feels about the radio channel (seat chip icon, patience drain)
   player.seats.push(seat);
-  HOOK.snd('pop');
+  HOOK.snd('pop'); HOOK.buzz('board');
   const txt = p.vip ? t('bubVip', stopName(dst.key)) : seat.mood ? t('bubMood', cpick(t(seat.mood === 'like' ? 'moodLike' : 'moodDislike')), stopName(dst.key)) : voiceLine(seat, stopName(dst.key));   // mood riders still say their stop (same single cpick, CR stream unchanged)
   HOOK.bubble(txt);
   if (p.vip) HOOK.toast(t('vipAboard'), 'info');
@@ -5216,10 +5229,7 @@ function landCoin(c) {
   HOOK.float('+' + ((c.got || 0) + tot), false); HOOK.snd('coin'); HOOK.sparkle && HOOK.sparkle();
   // Camera micro-shake on fare collection; extra noticeable when earning a tip
   if (HOOK.shake) HOOK.shake(tot > 0 ? 0.48 : 0.22);
-  // Short haptic feedback via navigator.vibrate([30, 20, 30]) if supported
-  if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-    try { navigator.vibrate([30, 20, 30]); } catch (e) { /* ignore */ }
-  }
+  HOOK.buzz(tot > 0 ? 'tip' : 'fare');   // haptic pattern: plain fare vs fare with tip (render layer; honours reduced motion and the vibration setting)
   logEv('coin', { amount: c.got || 0, tip: tot });
   if (c.tip > 0) HOOK.toast(t('tipAdd', c.tip) + ' · ' + cpick(t('thx')), 'good');
   if (c.easy > 0) HOOK.toast(t('easyStop', c.easy), 'good');
@@ -5564,7 +5574,7 @@ function updateStops(dt) {
   // seats: ridePat, missed stop
   for (const s of P.seats) {
     s.ridePat -= dt * (s.mood ? MOOD_DRAIN[s.mood] : 1);
-    if (s.ridePat <= 0 && !s.angry) { s.angry = true; HOOK.toast(pick(t('angry')), 'bad'); }
+    if (s.ridePat <= 0 && !s.angry) { s.angry = true; HOOK.toast(pick(t('angry')), 'bad'); HOOK.buzz('angry'); }
     const dst = SIM.stops[s.dest], d = hyp(dst.def.x - P.x, dst.def.z - P.z);
     if (d < 14 && P.door.state === 'closed' && !P.stopReq && Math.abs(P.speed) > 5 && !s.passing) { s.passing = true; }
     if (d > 28 && s.passing) { s.passing = false; if (!s.missedPass) { s.missedPass = true; s.ridePat -= 12; HOOK.toast(t('missed'), 'bad'); } }
@@ -6521,11 +6531,11 @@ function syncRender(dt) {
   const fxN = lowQ() ? 2 : 1, fx0 = Math.sin(P.hd), fz0 = Math.cos(P.hd);
   if (exT <= 0 && SIM.running) {
     exT = 0.07 * fxN;
-    if (P.thr > 0.2 || Math.abs(P.vf) < 3) fx.spawn(P.x - fx0 * 2.7 + (R() - 0.5) * 0.4, P.y + 0.5, P.z - fz0 * 2.7 + (R() - 0.5) * 0.4, (R() - 0.5) * 0.6 - fx0 * 0.6, 0.5 + R() * 0.4, (R() - 0.5) * 0.6 - fz0 * 0.6, 0.9, 0.3, 1.0, 0xb7bbc4, 0.28);
-    if (P.skid > 0.25) for (const o of [-1.6, 1.6]) fx.spawn(P.x - fx0 * 1.6 + (-fz0) * o * 0.6, P.y + 0.2, P.z - fz0 * 1.6 + fx0 * o * 0.6, (R() - 0.5), 0.6, (R() - 0.5), 0.8, 0.5, 1.6, 0xe6e2d8, 0.4);
+    if (P.thr > 0.2 || Math.abs(P.vf) < 3) fx.spawn(P.x - fx0 * 2.7 + (Math.random() - 0.5) * 0.4, P.y + 0.5, P.z - fz0 * 2.7 + (Math.random() - 0.5) * 0.4, (Math.random() - 0.5) * 0.6 - fx0 * 0.6, 0.5 + Math.random() * 0.4, (Math.random() - 0.5) * 0.6 - fz0 * 0.6, 0.9, 0.3, 1.0, 0xb7bbc4, 0.28);
+    if (P.skid > 0.25) for (const o of [-1.6, 1.6]) fx.spawn(P.x - fx0 * 1.6 + (-fz0) * o * 0.6, P.y + 0.2, P.z - fz0 * 1.6 + fx0 * o * 0.6, (Math.random() - 0.5), 0.6, (Math.random() - 0.5), 0.8, 0.5, 1.6, 0xe6e2d8, 0.4);
   }
-  if (P.dent > 55 && smokeT <= 0) { smokeT = 0.1 * fxN; fx.spawn(P.x + fx0 * 2.2, P.y + 1.4, P.z + fz0 * 2.2, (R() - 0.5) * 0.4, 1.4, (R() - 0.5) * 0.4, 1.4, 0.4, 1.8, P.dent > 80 ? 0x25262b : 0x6a6d75, 0.45); }
-  if (vendT <= 0) { vendT = 0.22 * fxN; for (const v of WORLD.vendors) if (v.smoke && hyp(v.x - P.x, v.z - P.z) < 90) fx.spawn(v.x + 0.5, v.y + 2.2, v.z, (R() - 0.5) * 0.3 + 0.2, 1.1, (R() - 0.5) * 0.3, 2.2, 0.25, 1.1, 0xd0d3d9, 0.3); }
+  if (P.dent > 55 && smokeT <= 0) { smokeT = 0.1 * fxN; fx.spawn(P.x + fx0 * 2.2, P.y + 1.4, P.z + fz0 * 2.2, (Math.random() - 0.5) * 0.4, 1.4, (Math.random() - 0.5) * 0.4, 1.4, 0.4, 1.8, P.dent > 80 ? 0x25262b : 0x6a6d75, 0.45); }
+  if (vendT <= 0) { vendT = 0.22 * fxN; for (const v of WORLD.vendors) if (v.smoke && hyp(v.x - P.x, v.z - P.z) < 90) fx.spawn(v.x + 0.5, v.y + 2.2, v.z, (Math.random() - 0.5) * 0.3 + 0.2, 1.1, (Math.random() - 0.5) * 0.3, 2.2, 0.25, 1.1, 0xd0d3d9, 0.3); }
   fx.update(dt);
   // rain
   const ra = SIM.rain; rain.obj.material.uniforms.uOpacity.value = clamp(ra * 1.4, 0, 1); rain.obj.visible = ra > 0.02;
@@ -6746,6 +6756,7 @@ function applyLang() {
   $$('[data-i]').forEach(n => { const k = n.dataset.i; n.textContent = t(touch && (k === 'howto' || k === 'keysHelp') ? k + 'Touch' : k, 0, 0); });
   $$('[data-t]').forEach(n => { const s = t(n.dataset.t); n.title = s; n.setAttribute('aria-label', s); });
   el.steer.setAttribute('aria-label', LANG === 'tr' ? 'Direksiyon' : 'Steering');
+  el.mascotImg.alt = t('mascotAlt');
   el.langTxt.textContent = LANG === 'tr' ? 'TR · EN' : 'EN · TR';
   el.hint.innerHTML = t('hintSpace');
   el.bTR.classList.toggle('sel', LANG === 'tr'); el.bEN.classList.toggle('sel', LANG === 'en');
@@ -6772,11 +6783,40 @@ function refreshTitle() {
 }
 var newArm = 0;   // time of the first "New game" tap while a save exists, 0 = not armed (second tap within 4 s confirms)
 let lastToast = { t: '', at: 0 };
-function toast(text, kind = 'info') {
+function toast(text, kind = 'info', ms = 2600) {
   const now = performance.now(); if (lastToast.t === text && now - lastToast.at < 1800) return; lastToast = { t: text, at: now };
   const d = document.createElement('div'); d.className = 'toast ' + kind; d.textContent = text; el.toasts.appendChild(d);
   while (el.toasts.children.length > 4) el.toasts.firstChild.remove();
-  setTimeout(() => d.classList.add('out'), 2600); setTimeout(() => d.remove(), 3000);
+  setTimeout(() => d.classList.add('out'), ms); setTimeout(() => d.remove(), ms + 400);
+}
+// one-time contextual hints (first rider aboard, first impatient rider, first fare chain); seen-flags live in arena.dolmus.ipucu
+const KEY_HINTS = 'arena.dolmus.ipucu';
+const hintSeen = (() => { const v = lsGet(KEY_HINTS); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; })();
+function oneHint(id, key) {
+  if (hintSeen[id] || FLAG.auto || G.state !== 'play') return;
+  hintSeen[id] = 1; lsSet(KEY_HINTS, hintSeen); toast(t(key), 'info', 5200);
+}
+// haptic patterns per event (HUD layer only); silent under reduced motion, ?auto, or the Arena-Kit vibration switch
+const BUZZ = { board: [12], fare: [20, 30, 20], tip: [18, 40, 18, 40, 45], angry: [70], star: [25, 40, 25, 40, 70], end: [40, 60, 40, 60, 140] };
+HOOK.buzz = k => {
+  if (calm() || FLAG.auto || !BUZZ[k] || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+  try { navigator.vibrate(BUZZ[k]); } catch (e) { /* ignore */ }
+};
+// star thresholds: tick lights up + short flash, chime and haptic the first time each star target is passed in a shift
+let starN = 0, starLastT = Infinity;
+function starFeedback(net, lv) {
+  const n = net >= lv.t3 ? 3 : net >= lv.t2 ? 2 : net >= lv.target ? 1 : 0;
+  if (SIM.t < starLastT - 0.5) starN = n;   // a new shift (clock went back): resync silently
+  starLastT = SIM.t;
+  const ticks = el.fareBar.querySelectorAll('u');
+  for (let i = 0; i < ticks.length; i++) ticks[i].classList.toggle('got', n > i);
+  if (n > starN) {
+    starN = n;
+    if (G.state === 'play') {
+      toast(t('starUp', n), 'good', 2200); AUD.good(); HOOK.buzz('star');
+      if (!calm()) { el.fareBar.classList.remove('starflash'); void el.fareBar.offsetWidth; el.fareBar.classList.add('starflash'); }
+    }
+  }
 }
 function worldToScreen(x, y, z) {
   _v.set(x, y, z).project(camera);
@@ -6884,7 +6924,7 @@ function enterIntro() {
   if (planFits(lv) && !(SIM_PRE > 0 && !FLAG.auto)) { G.state = 'route'; G.pickLv = lv; showCard(false); hideCountdown(); setHud(false); fillRoute(); showScreen('sRoute'); return; }
   setupShift();
 }
-const hatRec = () => { const r = lsGet(KEY_HAT); return r && typeof r === 'object' ? r : {}; };
+const hatRec = () => { let r = lsGet(KEY_HAT); if (!r || typeof r !== 'object') r = lsGet(KEY_HAT_OLD); return r && typeof r === 'object' ? r : {}; };   // reads the pre-v2.2 key until the first new record is written under arena.dolmus.hat
 const routeName = stops => stops.length ? stops.map(stopName).join(' → ') : t('hatClassic');
 function fillRoute() {
   const lv = G.pickLv || curLevel(), keys = levelStopKeys(lv);
@@ -6930,7 +6970,7 @@ function beginShift() {
   toast(t('toastStart'), 'info'); el.bubbles.innerHTML = ''; bubbles.length = 0;
   if (SIM.plan && (SIM.plan.stops.length || SIM.plan.ch !== 'off')) toast(t('hatToast', routeName(SIM.plan.stops), t('ch_' + SIM.plan.ch)), 'info');
 }
-function pauseGame() { if (G.state !== 'play') return; G.state = 'paused'; showScreen('sPause'); input.horn = false; AUD.hornStop(); }
+function pauseGame() { if (G.state !== 'play') return; G.state = 'paused'; showScreen('sPause'); input.horn = false; AUD.hornStop(); if (releaseTouch) releaseTouch(); }
 function resumeGame() { if (G.state !== 'paused') return; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); G.state = 'play'; showScreen(null); AUD.resume(); }
 function retryCurrent() {
   G.retries++;
@@ -6940,6 +6980,7 @@ function retryCurrent() {
 function toMenu() { showcase(); }
 HOOK.levelEnd = res => {
   G.lastResult = res; G.state = 'end';
+  if (res.stars > 0) HOOK.buzz('end');
   let rec = false;
   const lv = res.lv, idx = G.lvIdx;
   if (G.mode === 'campaign') {
@@ -6970,8 +7011,8 @@ HOOK.levelEnd = res => {
     if (G.mode === 'campaign' && idx >= 7) Arena.award('dolmus:campaign', t('awCampaign'));
     if (best.stars.every(v => v >= 3)) Arena.award('dolmus:all-stars', t('awAllStars'));
   }
-  let newBadges = []; try { newBadges = recordRun(res); } catch (e) { /* the leaderboard must never break the end screen */ }
-  G.record = rec; fillEnd(res); for (const nb of newBadges) { const li = document.createElement('li'); li.textContent = '🏅 ' + t('badgeNew', nb); el.enTips.appendChild(li); } showScreen('sEnd'); input.horn = false; AUD.hornStop();
+  G.newBadges = []; try { G.newBadges = recordRun(res); } catch (e) { /* the leaderboard must never break the end screen */ }
+  G.record = rec; fillEnd(res); showScreen('sEnd'); input.horn = false; AUD.hornStop(); if (releaseTouch) releaseTouch();
   if (window.Arena && Arena.complete) Arena.complete({ mount: $('#sEnd .col') });   // arena-kit v1.1: <game>/complete event + one-tap 👍/👎 under the end buttons (nothing on ?auto)
   if (res.stars > 0) setTimeout(() => AUD.star(), 300);
 };
@@ -7007,6 +7048,7 @@ function fillEnd(res) {
     else if (r) tl.push([t('hatBest', fmt(r.profit), routeName(r.stops), t('ch_' + r.ch)), 1]);
   }
   el.enTips.innerHTML = tl.map(([txt, ok]) => '<li class="' + (ok ? 'ok' : '') + '">' + txt + '</li>').join('');
+  for (const id of G.newBadges || []) { const li = document.createElement('li'); li.textContent = '🏅 ' + t('badgeNew', t('bg' + badgeKey(id))); el.enTips.appendChild(li); }   // rebuilt here so a language switch on the end screen keeps the new badges
   // the white Turkish Van kitten naps on the back seat; awake and cheering on 3 stars (not loaded with ?noassets)
   if (ASSETS.enabled) { el.mascot.classList.remove('hidden'); el.mascotImg.onerror = () => el.mascot.classList.add('hidden'); el.mascotImg.src = 'assets/mascot/' + (res.stars >= 3 ? 'kedi-kutlama.png' : 'kedi-uyuyor.png'); } else el.mascot.classList.add('hidden');
   el.enRec.classList.toggle('hidden', !G.record); el.enRec.textContent = t('newRecord');
@@ -7047,7 +7089,7 @@ function recordRun(res) {
   const b = boardGet(); b.push({ net: Math.round(res.net), stars: res.stars, lv: lv.daily ? 'D' : lv.endless ? 'E' + lv.wave : String(lv.id), d: new Date().toISOString().slice(0, 10) });
   b.sort((x, y) => y.net - x.net); lsSet(KEY_BOARD, b.slice(0, 5));
   const bd = badgeGet(), got = [], n = (Number(bd.shifts) || 0) + 1; bd.shifts = n;
-  const earn = id => { if (!bd[id]) { bd[id] = Date.now(); got.push(t('bg' + badgeKey(id))); } };
+  const earn = id => { if (!bd[id]) { bd[id] = Date.now(); got.push(id); } };   // ids: the end screen translates them itself, so a language switch keeps them
   if (!sc.hits && !sc.reds && !sc.brakes) earn('clean');
   if (res.stars >= 3) earn('3');
   if (!sc.hits && !lv.daily && !lv.endless && (lv.id === 3 || lv.id === 5 || lv.id === 8)) earn('rain');
@@ -7117,6 +7159,9 @@ function updateHUD(dt) {
   const net = Math.round(netScore());
   el.stFare.innerHTML = '<span class="lcd">' + fmt(net) + '</span><span class="of">/ ' + fmt(lv.target) + ' ' + t('tl') + '</span>';
   el.fareBar.firstElementChild.style.width = clamp(net / lv.t3 * 100, 0, 100) + '%';
+  starFeedback(net, lv);
+  if (P.seats.length) { oneHint('board', 'hintBoard'); if (P.seats.some(q => q.ridePat / q.ridePatMax < 0.25)) oneHint('patience', 'hintPatience'); }
+  if (P.chain.length) oneHint('chain', 'hintChain');
   el.stSeats.textContent = (P.seats.length + P.boarding) + '/' + SEATS;
   el.dentBar.firstElementChild.style.width = P.dent + '%';
   const seatEls = el.seatsStrip.children;
@@ -7148,7 +7193,7 @@ function updateHUD(dt) {
 
 // ---- input
 const keys = {};
-let touchSteer = 0, touchGas = 0, touchBrake = 0, touchHorn = false;
+let touchSteer = 0, touchGas = 0, touchBrake = 0, touchHorn = false, releaseTouch = null;   // releaseTouch: lets every touch control go neutral when the page loses focus (set in touchUI)
 function gamepadInput(o) {
   const gp = (navigator.getGamepads && navigator.getGamepads()[0]); if (!gp) return;
   const dz = v => Math.abs(v) < 0.14 ? 0 : v;
@@ -7157,7 +7202,7 @@ function gamepadInput(o) {
   o.brake = Math.max(o.brake, gp.buttons[6] ? gp.buttons[6].value : 0, gp.buttons[1] && gp.buttons[1].pressed ? 1 : 0);
   if (gp.buttons[3] && gp.buttons[3].pressed) o.horn = true;
   const x = gp.buttons[2] && gp.buttons[2].pressed; if (x && !gamepadInput.x) doorPress(); gamepadInput.x = x;
-  const st = gp.buttons[9] && gp.buttons[9].pressed; if (st && !gamepadInput.st) { if (G.state === 'play') pauseGame(); else if (G.state === 'paused') resumeGame(); } gamepadInput.st = st;
+  const st = gp.buttons[9] && gp.buttons[9].pressed; if (st && !gamepadInput.st) { if (G.state === 'play') pauseGame(); else if (G.state === 'paused' && !el.sSettings.classList.contains('show')) resumeGame(); } gamepadInput.st = st;
 }
 function readInput() {
   if (FLAG.auto && G.state === 'play') return;
@@ -7189,17 +7234,17 @@ window.addEventListener('keydown', e => {
   if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code) && G.state === 'play') e.preventDefault();
   keys[e.code] = true;
   if (e.code === 'KeyP' || e.code === 'Escape') {
-    if (G.state === 'play') pauseGame(); else if (G.state === 'paused') resumeGame(); else if (G.state === 'title' && el.sSettings.classList.contains('show')) closeSettings();
-    else if (el.sSettings.classList.contains('show')) closeSettings();
+    if (el.sSettings.classList.contains('show')) closeSettings();   // Settings first: from the pause menu Esc goes back to it, it must not resume the shift behind it
     else if (el.sNews.classList.contains('show')) closeNews();
+    else if (G.state === 'play') pauseGame(); else if (G.state === 'paused') resumeGame();
   }
   else if (e.code === 'KeyM') toggleMusic(); else if (e.code === 'KeyX') toggleSfx(); else if (e.code === 'KeyL') setLang(LANG === 'tr' ? 'en' : 'tr'); else if (e.code === 'KeyN') { setMapMode(settings.mapRot === false); toast(t(settings.mapRot === false ? 'mapNorth' : 'mapHead'), 'info'); }
   else if (e.code === 'Enter' && G.state === 'countdown' && tgt !== 'BUTTON') beginShift();
   AUD.init(); AUD.resume();
 });
 window.addEventListener('keyup', e => { keys[e.code] = false; });
-window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; input.horn = false; AUD.hornStop(); });
-document.addEventListener('visibilitychange', () => { if (document.hidden && G.state === 'play') pauseGame(); });
+window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; input.horn = false; AUD.hornStop(); if (releaseTouch) releaseTouch(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { for (const k in keys) keys[k] = false; if (releaseTouch) releaseTouch(); if (G.state === 'play') pauseGame(); } });
 // arena-kit: the same pause when the tab is hidden (the game's own listener stays); on 'resume' the pause menu stays up.
 // No Arena.perf.attach here: the game's own fps watchdog (qualityWatch) already drops the resolution on slow GPUs.
 // The game has no reduced-motion flag of its own to map.
@@ -7217,7 +7262,7 @@ if (FLAG.touch || (matchMedia && matchMedia('(pointer:coarse)').matches)) enable
   st.addEventListener('pointerdown', e => { st.setPointerCapture(e.pointerId); setS(e.clientX); e.preventDefault(); });
   st.addEventListener('pointermove', e => { if (st.hasPointerCapture(e.pointerId)) setS(e.clientX); });
   const rel = e => { touchSteer = 0; knob.style.marginLeft = '-26px'; st.setAttribute('aria-valuenow', '0'); };
-  st.addEventListener('pointerup', rel); st.addEventListener('pointercancel', rel);
+  st.addEventListener('pointerup', rel); st.addEventListener('pointercancel', rel); st.addEventListener('lostpointercapture', rel);
   const pedal = (node, on, off) => { node.addEventListener('pointerdown', e => { node.setPointerCapture(e.pointerId); node.classList.add('on'); on(); e.preventDefault(); }); const f = () => { node.classList.remove('on'); off(); }; node.addEventListener('pointerup', f); node.addEventListener('pointercancel', f); node.addEventListener('lostpointercapture', f); };
   pedal(el.pGas, () => { touchGas = 1; }, () => { touchGas = 0; });
   pedal(el.pBrake, () => { touchBrake = 1; }, () => { touchBrake = 0; });
@@ -7242,11 +7287,15 @@ if (FLAG.touch || (matchMedia && matchMedia('(pointer:coarse)').matches)) enable
   const applyPedalMode = () => { document.body.classList.toggle('uped', settings.mobileUnifiedPedal !== false); puRel(); el.pGas.classList.remove('on'); el.pBrake.classList.remove('on'); };
   applyPedalMode();
   for (const [btn, v] of [[el.bPedU, true], [el.bPedS, false]]) btn.addEventListener('click', () => { AUD.init(); AUD.click(); settings.mobileUnifiedPedal = v; saveSettings(); applyPedalMode(); syncSettingsUI(); });
-  el.tDoor.addEventListener('pointerdown', e => { el.tDoor.classList.add('on'); if (G.state === 'play') doorPress(); e.preventDefault(); });
-  el.tDoor.addEventListener('pointerup', () => el.tDoor.classList.remove('on'));
+  el.tDoor.addEventListener('pointerdown', e => { try { el.tDoor.setPointerCapture(e.pointerId); } catch (err) {} el.tDoor.classList.add('on'); if (G.state === 'play') doorPress(); e.preventDefault(); });
+  const doorRel = () => el.tDoor.classList.remove('on');
+  el.tDoor.addEventListener('pointerup', doorRel); el.tDoor.addEventListener('pointercancel', doorRel); el.tDoor.addEventListener('lostpointercapture', doorRel);
+  releaseTouch = () => { rel(); puRel(); doorRel(); touchHorn = false; for (const n of [el.pGas, el.pBrake, el.tHorn]) n.classList.remove('on'); touchGas = 0; touchBrake = 0; };
 })();
 
 // ---- buttons
+// portals forbid cross-promotion of other games (the arena-kit end card already leaves its link out there): hide ours too
+if (window.Arena && Arena.portal && Arena.portal.name !== 'none') for (const a of $$('a[href^="https://furkiozknn.github.io/"]')) a.classList.add('hidden');
 const on = (id, fn) => document.getElementById(id).addEventListener('click', e => { AUD.init(); AUD.click(); fn(e); });
 on('bPlay', () => { const now = performance.now(); if (runSave && !(newArm && now - newArm < 4000)) { newArm = now; el.playTxt.textContent = t('newGameSure'); setTimeout(() => { if (G.state === 'title' && newArm === now) refreshTitle(); }, 4000); return; } newArm = 0; startCampaign(false); }); on('bCont', () => startCampaign(true)); on('bEndless', () => startEndless());
 on('bNews', () => openNews()); on('bNewsBack', () => closeNews()); on('bSettingsT', () => openSettings('title')); on('bLangT', () => setLang(LANG === 'tr' ? 'en' : 'tr'));

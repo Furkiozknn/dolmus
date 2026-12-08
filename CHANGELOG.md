@@ -1,5 +1,15 @@
 # Değişiklik günlüğü
 
+## v2.2 · Aralık 2026
+
+Yenilikler
+- **Bağlamsal ipuçları:** ilk yolcu bindiğinde, ilk yolcu sabırsızlandığında ve ilk ücret zincirinde birer kez kısa ipucu gösterilir (TR/EN). Görüldü bilgisi `arena.dolmus.ipucu` anahtarında tutulur.
+- **Yıldız geri bildirimi:** ücret çubuğundaki üç yıldız çentiği ulaşılınca yanar; yeni yıldızda çubuk kısa parlar, bildirim, kısa ses ve titreşim gelir. Azaltılmış harekette parlama kapalıdır.
+- **Titreşim kalıpları:** biniş, ücret, bahşişli ücret, sabırsız yolcu, yeni yıldız ve vardiya sonu için ayrı titreşim. Azaltılmış hareket ya da titreşim kapalıyken titremez.
+
+Değişmeyenler
+- Oynanış simülasyonu, puanlama, zorluk ve mevcut kayıt anahtarları aynı; yalnızca HUD ve geri bildirim katmanına ekleme yapıldı.
+
 ## v2.1 · Kasım 2026
 
 Yenilikler

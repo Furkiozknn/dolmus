@@ -215,6 +215,12 @@ Built by **Claude Sonnet 5.5** with Claude Code from one prompt: [prompts/dolmus
 
 An optional asset pass (about 1.13 MB) adds Blender-built low-poly vehicles and props (the dolmuş with its sliding door, cars, buses, the tram, the van, stop shelters, simit and chestnut carts), Poly Haven detail textures and sky, and Kenney sounds for the door, coins, crashes, and clicks. They load after the first frame on the High tier (sounds on both); procedural versions remain as fallback (`?noassets` skips them). Licences: [CREDITS.md](CREDITS.md); file list and performance details: [docs/assets.md](docs/assets.md). Model scripts: `assets/src/`.
 
+### v2.2 update (December 2026)
+
+- **One-time hints:** the first rider aboard, the first impatient rider and the first fare chain each show a short tip once (seen-flags in `arena.dolmus.ipucu`).
+- **Star feedback:** the three star ticks on the fare rail light up when reached; a new star flashes the rail, plays a chime and a short haptic pattern (flash off with reduced motion).
+- **Haptic patterns:** different vibration patterns for boarding, fare, fare with tip, an impatient rider, a new star and shift end (phones only; off with reduced motion or the vibration switch).
+
 ### v2.1 update (November 2026)
 
 - **What's new window and version tag:** the title screen shows `v2.1 · Kasım 2026` and a *Yenilikler* button that opens the update notes.
