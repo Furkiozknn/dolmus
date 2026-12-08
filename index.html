@@ -421,6 +421,11 @@ a.btn { text-decoration: none; }
   background: rgba(255,255,255,0.7);
   z-index: 1;
 }
+/* star-threshold ticks light up once reached; the bar flashes briefly when a new star is earned (off with reduced motion) */
+.bar u.got { background: var(--c-yellow); box-shadow: 0 0 4px var(--c-yellow); }
+.bar.starflash { animation: starFlash 0.8s ease-out; }
+@keyframes starFlash { 0% { box-shadow: 0 0 0 0 rgba(250,204,21,0.95); } 100% { box-shadow: 0 0 0 9px rgba(250,204,21,0); } }
+html[data-arena-reduced-motion] .bar.starflash { animation: none; }
 
 #topbar .btns {
   margin-left: auto;
@@ -2709,7 +2714,7 @@ window.ArenaCore = { version: VERSION, kalite, render, kabuk, his, kamera, test 
     </div>
     <div class="stat"><small data-i="level"></small><b id="stLevel">1</b></div>
     <div class="stat"><small><svg class="ic"><use href="#i-clock"/></svg><span data-i="shift"></span></small><b id="stClock">4:00</b></div>
-    <div class="stat fare"><small><svg class="ic"><use href="#i-coin"/></svg><span data-i="fares"></span></small><b id="stFare">0 / 100</b><div class="bar" id="fareBar"><i></i><u style="left:50%"></u><u style="left:75%"></u></div></div>
+    <div class="stat fare"><small><svg class="ic"><use href="#i-coin"/></svg><span data-i="fares"></span></small><b id="stFare">0 / 100</b><div class="bar" id="fareBar"><i></i><u style="left:50%"></u><u style="left:75%"></u><u style="left:calc(100% - 2px)"></u></div></div>
     <div class="stat"><small><svg class="ic"><use href="#i-person"/></svg><span data-i="seats"></span></small><b id="stSeats">0/12</b></div>
     <div class="stat" style="min-width:84px"><small><svg class="ic"><use href="#i-dent"/></svg><span data-i="dents"></span></small><div class="bar dent" id="dentBar"><i></i></div></div>
     <div class="btns">
@@ -3039,6 +3044,7 @@ const STR = {
     vipSpawn: 'VIP yolcu bekliyor: {0}', jamOn: 'Ana caddede trafik kilitlendi!', jamOff: 'Trafik açıldı.', rainOn: 'Yağmur başladı: yol kaygan.', rainOff: 'Yağmur dindi.',
     vanOn: 'Teslimat kamyoneti şeridi kapattı.', tramBell: 'Tramvay geliyor!', wrecked: 'Dolmuş perte çıktı!',
     fareAdd: '+{0}', tipAdd: '+{0} TL bahşiş',
+    hintBoard: 'Koltuk çipindeki rakam, yolcunun ineceği durağın numarasıdır.', hintPatience: 'Çip çubuğu kırmızıya döndü: yolcu sabırsızlanıyor, bahşiş azalır.', hintChain: 'Ücret koltuktan koltuğa geçip sana ulaşır. Paralar gelmeden kalkma, bahşiş kaybolur.', starUp: '{0}. yıldız tamam!',
     endClear: 'Vardiya bitti', endFail: 'Hedefe ulaşamadın', endWreck: 'Dolmuş hurdaya döndü', endWin: 'Tebrikler, usta!', endEndless: 'Sonsuz mod bitti',
     subClear: 'Harika sürüş!', subFail: 'Yarım yıldız bile yok: tekrar dene.', subWreck: 'Hasar yüzde 100’e ulaştı.', subWin: '8 vardiyayı bitirdin. Şehir senin.', subEndless: 'Toplam hasılat: {0} TL',
     sFares: 'Ücretler', sTips: 'Bahşişler', sPen: 'Cezalar', sNet: 'Net hasılat', sPass: 'Taşınan yolcu', sDent: 'Hasar', sTotal: 'Toplam', sWave: 'Vardiya',
@@ -3136,6 +3142,7 @@ const STR = {
     vipSpawn: 'VIP waiting at {0}', jamOn: 'Traffic jam on the main street!', jamOff: 'Traffic is moving again.', rainOn: 'Rain started: slippery road.', rainOff: 'The rain eased.',
     vanOn: 'A delivery van blocks the lane.', tramBell: 'Tram coming!', wrecked: 'The dolmuş is wrecked!',
     fareAdd: '+{0}', tipAdd: '+{0} TL tip',
+    hintBoard: 'The number on a seat chip is the stop that rider wants.', hintPatience: 'The chip bar turned red: the rider is losing patience and the tip shrinks.', hintChain: 'Fares pass from seat to seat to you. Wait for the coins before driving off or the tips are lost.', starUp: 'Star {0} earned!',
     endClear: 'Shift complete', endFail: 'Target missed', endWreck: 'Dolmuş wrecked', endWin: 'Congratulations, driver!', endEndless: 'Endless mode over',
     subClear: 'Great driving!', subFail: 'Not even one star: try again.', subWreck: 'Dent meter hit 100%.', subWin: 'You finished all 8 shifts. The city is yours.', subEndless: 'Total fares: {0} TL',
     sFares: 'Fares', sTips: 'Tips', sPen: 'Penalties', sNet: 'Net fares', sPass: 'Passengers carried', sDent: 'Damage', sTotal: 'Total', sWave: 'Shift',
@@ -4654,7 +4661,7 @@ function buildWorldGeometry(stage) {
 }
 
 // ---------------------------------------------------------------- simulation state
-const HOOK = { toast() { }, float() { }, bubble() { }, snd() { }, shake() { }, hurt() { }, levelEnd() { } };
+const HOOK = { toast() { }, float() { }, bubble() { }, snd() { }, shake() { }, hurt() { }, buzz() { }, levelEnd() { } };
 /** arena-kit "reduce motion": no camera shake, a soft hurt vignette, markers stop pulsing. Read live (visual layer only, the sim never reads it). */
 const calm = () => !!(window.Arena && Arena.settings && Arena.settings.reducedMotion);
 const CAR_COLS = [0xd94f4f, 0x3d7fc4, 0xe8e2d0, 0x39393f, 0x7a9d5a, 0xe0a030, 0x8c8f99, 0xf2f2f2, 0x7a4fb5, 0x2f9e9a, 0xe27b3b];
@@ -5165,7 +5172,7 @@ function finishBoard(p) {
   const seat = { shirt: p.shirt, skin: p.skin, dest, vip: p.vip, dist, boardT: SIM.t, expT, smooth: true, ridePat: p.patMax * 0.9 + expT * 0.6, ridePatMax: p.patMax * 0.9 + expT * 0.6, scale: p.scale, missedPass: false, seatIdx: freeSeatIdx(), ptype: p.ptype || 'commuter', any: !p.vip && SIM.lv.id >= 2 && CR() < 0.34 };
   seat.mood = p.vip ? '' : moodOf(seat.ptype);   // how this rider feels about the radio channel (seat chip icon, patience drain)
   player.seats.push(seat);
-  HOOK.snd('pop');
+  HOOK.snd('pop'); HOOK.buzz('board');
   const txt = p.vip ? t('bubVip', stopName(dst.key)) : seat.mood ? t('bubMood', cpick(t(seat.mood === 'like' ? 'moodLike' : 'moodDislike')), stopName(dst.key)) : voiceLine(seat, stopName(dst.key));   // mood riders still say their stop (same single cpick, CR stream unchanged)
   HOOK.bubble(txt);
   if (p.vip) HOOK.toast(t('vipAboard'), 'info');
@@ -5222,10 +5229,7 @@ function landCoin(c) {
   HOOK.float('+' + ((c.got || 0) + tot), false); HOOK.snd('coin'); HOOK.sparkle && HOOK.sparkle();
   // Camera micro-shake on fare collection; extra noticeable when earning a tip
   if (HOOK.shake) HOOK.shake(tot > 0 ? 0.48 : 0.22);
-  // Short haptic feedback via navigator.vibrate([30, 20, 30]) if supported
-  if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-    try { navigator.vibrate([30, 20, 30]); } catch (e) { /* ignore */ }
-  }
+  HOOK.buzz(tot > 0 ? 'tip' : 'fare');   // haptic pattern: plain fare vs fare with tip (render layer; honours reduced motion and the vibration setting)
   logEv('coin', { amount: c.got || 0, tip: tot });
   if (c.tip > 0) HOOK.toast(t('tipAdd', c.tip) + ' · ' + cpick(t('thx')), 'good');
   if (c.easy > 0) HOOK.toast(t('easyStop', c.easy), 'good');
@@ -5570,7 +5574,7 @@ function updateStops(dt) {
   // seats: ridePat, missed stop
   for (const s of P.seats) {
     s.ridePat -= dt * (s.mood ? MOOD_DRAIN[s.mood] : 1);
-    if (s.ridePat <= 0 && !s.angry) { s.angry = true; HOOK.toast(pick(t('angry')), 'bad'); }
+    if (s.ridePat <= 0 && !s.angry) { s.angry = true; HOOK.toast(pick(t('angry')), 'bad'); HOOK.buzz('angry'); }
     const dst = SIM.stops[s.dest], d = hyp(dst.def.x - P.x, dst.def.z - P.z);
     if (d < 14 && P.door.state === 'closed' && !P.stopReq && Math.abs(P.speed) > 5 && !s.passing) { s.passing = true; }
     if (d > 28 && s.passing) { s.passing = false; if (!s.missedPass) { s.missedPass = true; s.ridePat -= 12; HOOK.toast(t('missed'), 'bad'); } }
@@ -6779,11 +6783,40 @@ function refreshTitle() {
 }
 var newArm = 0;   // time of the first "New game" tap while a save exists, 0 = not armed (second tap within 4 s confirms)
 let lastToast = { t: '', at: 0 };
-function toast(text, kind = 'info') {
+function toast(text, kind = 'info', ms = 2600) {
   const now = performance.now(); if (lastToast.t === text && now - lastToast.at < 1800) return; lastToast = { t: text, at: now };
   const d = document.createElement('div'); d.className = 'toast ' + kind; d.textContent = text; el.toasts.appendChild(d);
   while (el.toasts.children.length > 4) el.toasts.firstChild.remove();
-  setTimeout(() => d.classList.add('out'), 2600); setTimeout(() => d.remove(), 3000);
+  setTimeout(() => d.classList.add('out'), ms); setTimeout(() => d.remove(), ms + 400);
+}
+// one-time contextual hints (first rider aboard, first impatient rider, first fare chain); seen-flags live in arena.dolmus.ipucu
+const KEY_HINTS = 'arena.dolmus.ipucu';
+const hintSeen = (() => { const v = lsGet(KEY_HINTS); return v && typeof v === 'object' && !Array.isArray(v) ? v : {}; })();
+function oneHint(id, key) {
+  if (hintSeen[id] || FLAG.auto || G.state !== 'play') return;
+  hintSeen[id] = 1; lsSet(KEY_HINTS, hintSeen); toast(t(key), 'info', 5200);
+}
+// haptic patterns per event (HUD layer only); silent under reduced motion, ?auto, or the Arena-Kit vibration switch
+const BUZZ = { board: [12], fare: [20, 30, 20], tip: [18, 40, 18, 40, 45], angry: [70], star: [25, 40, 25, 40, 70], end: [40, 60, 40, 60, 140] };
+HOOK.buzz = k => {
+  if (calm() || FLAG.auto || !BUZZ[k] || typeof navigator === 'undefined' || typeof navigator.vibrate !== 'function') return;
+  try { navigator.vibrate(BUZZ[k]); } catch (e) { /* ignore */ }
+};
+// star thresholds: tick lights up + short flash, chime and haptic the first time each star target is passed in a shift
+let starN = 0, starLastT = Infinity;
+function starFeedback(net, lv) {
+  const n = net >= lv.t3 ? 3 : net >= lv.t2 ? 2 : net >= lv.target ? 1 : 0;
+  if (SIM.t < starLastT - 0.5) starN = n;   // a new shift (clock went back): resync silently
+  starLastT = SIM.t;
+  const ticks = el.fareBar.querySelectorAll('u');
+  for (let i = 0; i < ticks.length; i++) ticks[i].classList.toggle('got', n > i);
+  if (n > starN) {
+    starN = n;
+    if (G.state === 'play') {
+      toast(t('starUp', n), 'good', 2200); AUD.good(); HOOK.buzz('star');
+      if (!calm()) { el.fareBar.classList.remove('starflash'); void el.fareBar.offsetWidth; el.fareBar.classList.add('starflash'); }
+    }
+  }
 }
 function worldToScreen(x, y, z) {
   _v.set(x, y, z).project(camera);
@@ -6947,6 +6980,7 @@ function retryCurrent() {
 function toMenu() { showcase(); }
 HOOK.levelEnd = res => {
   G.lastResult = res; G.state = 'end';
+  if (res.stars > 0) HOOK.buzz('end');
   let rec = false;
   const lv = res.lv, idx = G.lvIdx;
   if (G.mode === 'campaign') {
@@ -7125,6 +7159,9 @@ function updateHUD(dt) {
   const net = Math.round(netScore());
   el.stFare.innerHTML = '<span class="lcd">' + fmt(net) + '</span><span class="of">/ ' + fmt(lv.target) + ' ' + t('tl') + '</span>';
   el.fareBar.firstElementChild.style.width = clamp(net / lv.t3 * 100, 0, 100) + '%';
+  starFeedback(net, lv);
+  if (P.seats.length) { oneHint('board', 'hintBoard'); if (P.seats.some(q => q.ridePat / q.ridePatMax < 0.25)) oneHint('patience', 'hintPatience'); }
+  if (P.chain.length) oneHint('chain', 'hintChain');
   el.stSeats.textContent = (P.seats.length + P.boarding) + '/' + SEATS;
   el.dentBar.firstElementChild.style.width = P.dent + '%';
   const seatEls = el.seatsStrip.children;
