@@ -215,6 +215,12 @@ Built by **Claude Sonnet 5.5** with Claude Code from one prompt: [prompts/dolmus
 
 An optional asset pass (about 1.13 MB) adds Blender-built low-poly vehicles and props (the dolmuş with its sliding door, cars, buses, the tram, the van, stop shelters, simit and chestnut carts), Poly Haven detail textures and sky, and Kenney sounds for the door, coins, crashes, and clicks. They load after the first frame on the High tier (sounds on both); procedural versions remain as fallback (`?noassets` skips them). Licences: [CREDITS.md](CREDITS.md); file list and performance details: [docs/assets.md](docs/assets.md). Model scripts: `assets/src/`.
 
+### v2.3 update (December 2026)
+
+- **Quick retry (`R`):** on the shift summary `R` retries at once (the button shows `[R]`); in the pause menu press `R` twice within 3 s to restart the shift.
+- **Record pace:** on a campaign level with a saved best, a `▲ +N` / `▼ N` badge next to the fare readout compares your net with your best shift pro-rated by elapsed time (after 20 s). Read-only; no new save key beyond the one-time hint flag in `arena.dolmus.ipucu`.
+- **Next star:** the shift summary says how many TL are left to the next star.
+
 ### v2.2 update (December 2026)
 
 - **One-time hints:** the first rider aboard, the first impatient rider and the first fare chain each show a short tip once (seen-flags in `arena.dolmus.ipucu`).

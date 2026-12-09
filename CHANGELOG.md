@@ -1,5 +1,15 @@
 # Değişiklik günlüğü
 
+## v2.3 · Aralık 2026
+
+Yenilikler
+- **Hızlı tekrar (R):** vardiya özetinde `R` hemen tekrar dener; duraklatma menüsünde 3 sn içinde iki kez `R` vardiyayı baştan başlatır (yanlışlıkla basmaya karşı).
+- **Rekor temposu:** rekoru olan kampanya seviyesinde, ilk 20 sn'den sonra ücret göstergesinin yanında ▲/▼ ile en iyi vardiyana göre farkın görünür. Yalnızca okur; ilk gösterimde tek seferlik ipucu çıkar.
+- **Sonraki yıldız:** vardiya özeti bir sonraki yıldıza kaç TL kaldığını söyler.
+
+Değişmeyenler
+- Simülasyon, puanlama, zorluk ve kayıt biçimi aynı; yalnızca HUD ve bitiş ekranı katmanına ekleme yapıldı.
+
 ## v2.2 · Aralık 2026
 
 Yenilikler

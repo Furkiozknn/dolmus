@@ -389,6 +389,14 @@ a.btn { text-decoration: none; }
   text-shadow: none;
   margin-left: auto;
 }
+#stFare .pace {
+  font-size: 11px;
+  white-space: nowrap;
+  color: #8fe3a8;
+  text-shadow: none;
+}
+#stFare .pace.behind { color: #ffb4a8; }
+@media (max-width: 480px) { #stFare .pace { font-size: 9px; } }
 
 .bar {
   height: 7px;
@@ -3008,7 +3016,7 @@ const STR = {
     language: 'Dil', paused: 'Duraklatıldı', resume: 'Devam et', restart: 'Yeniden başla', menu: 'Ana menü',
     startShift: 'Vardiyayı başlat', master: 'Genel ses', music: 'Müzik', effects: 'Efektler', quality: 'Kalite',
     low: 'Düşük', high: 'Yüksek', mapMode: 'Mini harita', mapHead: 'Yöne göre', mapNorth: 'Kuzey üstte', fullscreen: 'Tam ekran', toggle: 'Aç / kapat', back: 'Geri',
-    keysHelp: 'P / Esc duraklat · M müzik · X efekt · L dil · N harita · H korna · Boşluk dur / kapı',
+    keysHelp: 'P / Esc duraklat · M müzik · X efekt · L dil · N harita · H korna · R tekrar dene · Boşluk dur / kapı',
     keysHelpTouch: 'Üst çubuk: duraklat, ses, dil · KAPI düğmesi dur / kapı · KORNA düğmesi korna',
     pGas: 'GAZ', pBrake: 'FREN', pDoor: 'KAPI', pHorn: 'KORNA', aGas: 'Gaz', aBrake: 'Fren', aDoor: 'Kapı', aHorn: 'Korna',
     aPedal: 'Gaz / Fren', pedalMode: 'Pedal', pedSlider: 'Kaydırıcı', pedSep: 'Ayrı',
@@ -3017,8 +3025,8 @@ const STR = {
     retry: 'Tekrar dene', next: 'Sonraki seviye', nextShift: 'Sonraki vardiya', playAgain: 'Tekrar oyna',
     level: 'Seviye', shift: 'Vardiya', fares: 'Hasılat', seats: 'Koltuk', dents: 'Hasar', pause: 'Duraklat', sound: 'Ses', tl: 'TL',
     bestLine: 'En iyi: {0} TL · {1}/24 yıldız · Sonsuz: {2} TL', bestNone: 'Henüz rekor yok.',
-    news: 'Yenilikler', verTag: 'v2.2 · Aralık 2026', others: 'Diğer oyunlar', newsH: 'Bu güncellemede',
-    newsList: ['Ses ayarların (sessiz, müzik, efekt) artık sayfayı yenileyince korunuyor.', 'Duraklatma menüsünden açılan Ayarlar\'da Esc / P artık vardiyaya değil duraklatma menüsüne döner.', 'Tabelalar, vardiya fişi ve hız göstergesi İngilizce dilinde de çevriliyor.', 'Yeni rozetler dil değişince vardiya özetinde kaybolmuyor; kesintide dokunmatik kontroller takılı kalmıyor.'],
+    news: 'Yenilikler', verTag: 'v2.3 · Aralık 2026', others: 'Diğer oyunlar', newsH: 'Bu güncellemede',
+    newsList: ['Ses ayarların (sessiz, müzik, efekt) artık sayfayı yenileyince korunuyor.', 'Duraklatma menüsünden açılan Ayarlar\'da Esc / P artık vardiyaya değil duraklatma menüsüne döner.', 'Tabelalar, vardiya fişi ve hız göstergesi İngilizce dilinde de çevriliyor.', 'Yeni rozetler dil değişince vardiya özetinde kaybolmuyor; kesintide dokunmatik kontroller takılı kalmıyor.', 'R tuşu: vardiya özetinde hemen tekrar dene, duraklatma menüsünde iki kez basınca baştan başla.', 'Rekorun olan seviyede ücret çubuğunun yanında ▲/▼ ile rekor temposuna göre farkın görünür.', 'Vardiya özeti bir sonraki yıldıza kaç TL kaldığını söyler.'],
     boardH: 'En iyi 5 vardiya', boardNone: 'Henüz kayıtlı vardiya yok. Bir vardiyayı yıldızla bitir, burada görünsün.', badgesH: 'Rozetler', badgeNew: 'Yeni rozet: {0}',
     bgClean: 'Kusursuz vardiya', bgCleanD: 'Çarpışma, kırmızıda geçme ve sert fren olmadan yıldız al', bg3: 'Üç yıldız', bg3D: 'Bir vardiyayı 3 yıldızla bitir',
     bgRain: 'Islak yol ustası', bgRainD: 'Yağmurlu bir seviyeyi (3, 5 ya da 8) çarpmadan bitir', bgDaily: 'Günün vardiyası', bgDailyD: 'Günün Meydan Okuması\'nı bitir',
@@ -3044,7 +3052,7 @@ const STR = {
     vipSpawn: 'VIP yolcu bekliyor: {0}', jamOn: 'Ana caddede trafik kilitlendi!', jamOff: 'Trafik açıldı.', rainOn: 'Yağmur başladı: yol kaygan.', rainOff: 'Yağmur dindi.',
     vanOn: 'Teslimat kamyoneti şeridi kapattı.', tramBell: 'Tramvay geliyor!', wrecked: 'Dolmuş perte çıktı!',
     fareAdd: '+{0}', tipAdd: '+{0} TL bahşiş',
-    hintBoard: 'Koltuk çipindeki rakam, yolcunun ineceği durağın numarasıdır.', hintPatience: 'Çip çubuğu kırmızıya döndü: yolcu sabırsızlanıyor, bahşiş azalır.', hintChain: 'Ücret koltuktan koltuğa geçip sana ulaşır. Paralar gelmeden kalkma, bahşiş kaybolur.', starUp: '{0}. yıldız tamam!',
+    hintBoard: 'Koltuk çipindeki rakam, yolcunun ineceği durağın numarasıdır.', hintPatience: 'Çip çubuğu kırmızıya döndü: yolcu sabırsızlanıyor, bahşiş azalır.', hintChain: 'Ücret koltuktan koltuğa geçip sana ulaşır. Paralar gelmeden kalkma, bahşiş kaybolur.', starUp: '{0}. yıldız tamam!', hintPace: 'Çubuğun yanındaki ▲/▼: bu seviyedeki rekoruna göre şu an önde ya da gerisindesin.', paceTip: 'Rekor tempon: en iyi vardiyan {0} TL', nextStarLine: '{0}. yıldıza {1} TL kaldı.', restartSure: 'Vardiyayı baştan başlatmak için R tuşuna tekrar bas.',
     endClear: 'Vardiya bitti', endFail: 'Hedefe ulaşamadın', endWreck: 'Dolmuş hurdaya döndü', endWin: 'Tebrikler, usta!', endEndless: 'Sonsuz mod bitti',
     subClear: 'Harika sürüş!', subFail: 'Yarım yıldız bile yok: tekrar dene.', subWreck: 'Hasar yüzde 100’e ulaştı.', subWin: '8 vardiyayı bitirdin. Şehir senin.', subEndless: 'Toplam hasılat: {0} TL',
     sFares: 'Ücretler', sTips: 'Bahşişler', sPen: 'Cezalar', sNet: 'Net hasılat', sPass: 'Taşınan yolcu', sDent: 'Hasar', sTotal: 'Toplam', sWave: 'Vardiya',
@@ -3106,7 +3114,7 @@ const STR = {
     language: 'Language', paused: 'Paused', resume: 'Resume', restart: 'Restart', menu: 'Main menu',
     startShift: 'Start shift', master: 'Master volume', music: 'Music', effects: 'Effects', quality: 'Quality',
     low: 'Low', high: 'High', mapMode: 'Minimap', mapHead: 'Heading up', mapNorth: 'North up', fullscreen: 'Fullscreen', toggle: 'Toggle', back: 'Back',
-    keysHelp: 'P / Esc pause · M music · X effects · L language · N map · H horn · Space stop / door',
+    keysHelp: 'P / Esc pause · M music · X effects · L language · N map · H horn · R retry · Space stop / door',
     keysHelpTouch: 'Top bar: pause, sound, language · DOOR button stop / door · HORN button horn',
     pGas: 'GAS', pBrake: 'BRAKE', pDoor: 'DOOR', pHorn: 'HORN', aGas: 'Gas', aBrake: 'Brake', aDoor: 'Door', aHorn: 'Horn',
     aPedal: 'Gas / Brake', pedalMode: 'Pedal', pedSlider: 'Slider', pedSep: 'Separate',
@@ -3115,8 +3123,8 @@ const STR = {
     retry: 'Try again', next: 'Next level', nextShift: 'Next shift', playAgain: 'Play again',
     level: 'Level', shift: 'Shift', fares: 'Fares', seats: 'Seats', dents: 'Dents', pause: 'Pause', sound: 'Sound', tl: 'TL',
     bestLine: 'Best: {0} TL · {1}/24 stars · Endless: {2} TL', bestNone: 'No record yet.',
-    news: "What's new", verTag: 'v2.2 · December 2026', others: 'More games', newsH: 'In this update',
-    newsList: ['Your sound settings (mute, music, effects) are now kept after a reload.', "Esc / P in Settings opened from the pause menu now goes back to the pause menu instead of resuming the shift.", 'The signs, the shift receipt and the speedometer unit are now translated in English.', 'New badges no longer vanish from the shift summary when you switch language; touch controls no longer stick after an interruption.'],
+    news: "What's new", verTag: 'v2.3 · December 2026', others: 'More games', newsH: 'In this update',
+    newsList: ['Your sound settings (mute, music, effects) are now kept after a reload.', "Esc / P in Settings opened from the pause menu now goes back to the pause menu instead of resuming the shift.", 'The signs, the shift receipt and the speedometer unit are now translated in English.', 'New badges no longer vanish from the shift summary when you switch language; touch controls no longer stick after an interruption.', 'R key: retry at once from the shift summary, press twice in the pause menu to restart.', 'On a level with a record, a ▲/▼ next to the fare bar shows how far ahead or behind your record pace you are.', 'The shift summary tells you how many TL are left to the next star.'],
     boardH: '5 best shifts', boardNone: 'No shifts recorded yet. Finish a shift with a star and it shows up here.', badgesH: 'Badges', badgeNew: 'New badge: {0}',
     bgClean: 'Flawless shift', bgCleanD: 'Earn a star with no crashes, red lights or hard braking', bg3: 'Three stars', bg3D: 'Finish a shift with 3 stars',
     bgRain: 'Wet-road master', bgRainD: 'Finish a rainy level (3, 5 or 8) without a crash', bgDaily: 'Shift of the day', bgDailyD: 'Finish the daily challenge',
@@ -3142,7 +3150,7 @@ const STR = {
     vipSpawn: 'VIP waiting at {0}', jamOn: 'Traffic jam on the main street!', jamOff: 'Traffic is moving again.', rainOn: 'Rain started: slippery road.', rainOff: 'The rain eased.',
     vanOn: 'A delivery van blocks the lane.', tramBell: 'Tram coming!', wrecked: 'The dolmuş is wrecked!',
     fareAdd: '+{0}', tipAdd: '+{0} TL tip',
-    hintBoard: 'The number on a seat chip is the stop that rider wants.', hintPatience: 'The chip bar turned red: the rider is losing patience and the tip shrinks.', hintChain: 'Fares pass from seat to seat to you. Wait for the coins before driving off or the tips are lost.', starUp: 'Star {0} earned!',
+    hintBoard: 'The number on a seat chip is the stop that rider wants.', hintPatience: 'The chip bar turned red: the rider is losing patience and the tip shrinks.', hintChain: 'Fares pass from seat to seat to you. Wait for the coins before driving off or the tips are lost.', starUp: 'Star {0} earned!', hintPace: 'The ▲/▼ next to the bar: you are ahead of or behind your record for this level.', paceTip: 'Record pace: your best shift is {0} TL', nextStarLine: '{1} TL to star {0}.', restartSure: 'Press R again to restart the shift.',
     endClear: 'Shift complete', endFail: 'Target missed', endWreck: 'Dolmuş wrecked', endWin: 'Congratulations, driver!', endEndless: 'Endless mode over',
     subClear: 'Great driving!', subFail: 'Not even one star: try again.', subWreck: 'Dent meter hit 100%.', subWin: 'You finished all 8 shifts. The city is yours.', subEndless: 'Total fares: {0} TL',
     sFares: 'Fares', sTips: 'Tips', sPen: 'Penalties', sNet: 'Net fares', sPass: 'Passengers carried', sDent: 'Damage', sTotal: 'Total', sWave: 'Shift',
@@ -7037,6 +7045,7 @@ function fillEnd(res) {
   // what cost the most, in plain words, plus the best tip and the number of "anywhere" drop-offs
   const costs = Object.entries(sc.cost || {}).filter(e => e[1] > 0).sort((a, b) => b[1] - a[1]).slice(0, 2), tl = [];
   if (costs.length) for (const [k, v] of costs) tl.push([t('tip_' + k, fmt(v)), 0]); else tl.push([t('tipClean'), 1]);
+  if (res.kind !== 'wreck' && res.stars < 3 && Number.isFinite(lv.t2) && Number.isFinite(lv.t3)) { const need = Math.ceil((res.stars === 0 ? lv.target : res.stars === 1 ? lv.t2 : lv.t3) - res.net); if (need > 0) tl.push([t('nextStarLine', res.stars + 1, fmt(need)), 0]); }   // distance to the next star, read from the result only
   if (sc.bestTip > 0) tl.push([t('bestTipLine', fmt(sc.bestTip)), 1]);
   if (lv.id >= 2) tl.push([t('anyDropsLine', sc.anyDrops), 1]);
   const ro = res.route;
@@ -7053,7 +7062,7 @@ function fillEnd(res) {
   if (ASSETS.enabled) { el.mascot.classList.remove('hidden'); el.mascotImg.onerror = () => el.mascot.classList.add('hidden'); el.mascotImg.src = 'assets/mascot/' + (res.stars >= 3 ? 'kedi-kutlama.png' : 'kedi-uyuyor.png'); } else el.mascot.classList.add('hidden');
   el.enRec.classList.toggle('hidden', !G.record); el.enRec.textContent = t('newRecord');
   el.bNext.classList.toggle('hidden', !nextKey); if (nextKey) el.nextTxt.textContent = t(nextKey);
-  el.bRetry.querySelector('span').textContent = t(!camp && !daily && (res.stars === 0 || res.kind === 'wreck') ? 'playAgain' : 'retry');
+  el.bRetry.querySelector('span').textContent = t(!camp && !daily && (res.stars === 0 || res.kind === 'wreck') ? 'playAgain' : 'retry') + (document.body.classList.contains('touch') ? '' : ' [R]');
   if (window.Arena) { const others = Arena.games.filter(g => g !== Arena.game); el.aOther.href = 'https://furkiozknn.github.io/' + others[(G.log.length * 7 + Math.max(0, Math.round(res.net))) % others.length] + '/'; }
 }
 function nextAction() {
@@ -7157,7 +7166,15 @@ function updateHUD(dt) {
   const hh = Math.floor(SIM.hour % 24), mm = Math.floor((SIM.hour % 1) * 60);
   el.stClock.textContent = m + ':' + String(s).padStart(2, '0') + ' · ' + String(hh).padStart(2, '0') + ':' + String(mm).padStart(2, '0');
   const net = Math.round(netScore());
-  el.stFare.innerHTML = '<span class="lcd">' + fmt(net) + '</span><span class="of">/ ' + fmt(lv.target) + ' ' + t('tl') + '</span>';
+  // record pace (read-only): campaign level with a saved best net, after the first 20 s; compares with the best pro-rated by elapsed time
+  let pace = '';
+  const pb = G.mode === 'campaign' && !lv.daily && !lv.endless && best.fares ? best.fares[G.lvIdx] : 0;
+  if (pb > 0 && SIM.t >= 20) {
+    const dlt = Math.round(net - pb * Math.min(1, SIM.t / SHIFT));
+    pace = '<span class="pace' + (dlt < 0 ? ' behind' : '') + '" title="' + t('paceTip', fmt(pb)) + '">' + (dlt < 0 ? '▼ ' : '▲ +') + fmt(Math.abs(dlt)) + '</span>';
+    oneHint('pace', 'hintPace');
+  }
+  el.stFare.innerHTML = '<span class="lcd">' + fmt(net) + '</span>' + pace + '<span class="of">/ ' + fmt(lv.target) + ' ' + t('tl') + '</span>';
   el.fareBar.firstElementChild.style.width = clamp(net / lv.t3 * 100, 0, 100) + '%';
   starFeedback(net, lv);
   if (P.seats.length) { oneHint('board', 'hintBoard'); if (P.seats.some(q => q.ridePat / q.ridePatMax < 0.25)) oneHint('patience', 'hintPatience'); }
@@ -7193,6 +7210,7 @@ function updateHUD(dt) {
 
 // ---- input
 const keys = {};
+let restartArm = 0;   // time of the first R press in the pause menu
 let touchSteer = 0, touchGas = 0, touchBrake = 0, touchHorn = false, releaseTouch = null;   // releaseTouch: lets every touch control go neutral when the page loses focus (set in touchUI)
 function gamepadInput(o) {
   const gp = (navigator.getGamepads && navigator.getGamepads()[0]); if (!gp) return;
@@ -7239,6 +7257,14 @@ window.addEventListener('keydown', e => {
     else if (G.state === 'play') pauseGame(); else if (G.state === 'paused') resumeGame();
   }
   else if (e.code === 'KeyM') toggleMusic(); else if (e.code === 'KeyX') toggleSfx(); else if (e.code === 'KeyL') setLang(LANG === 'tr' ? 'en' : 'tr'); else if (e.code === 'KeyN') { setMapMode(settings.mapRot === false); toast(t(settings.mapRot === false ? 'mapNorth' : 'mapHead'), 'info'); }
+  else if (e.code === 'KeyR' && !e.ctrlKey && !e.metaKey && !e.altKey && !el.sSettings.classList.contains('show')) {
+    // quick retry: end screen = at once; pause menu = press twice within 3 s (so a stray key never throws a shift away)
+    if (G.state === 'end' && el.sEnd.classList.contains('show')) el.bRetry.click();
+    else if (G.state === 'paused' && el.sPause.classList.contains('show')) {
+      const now = performance.now();
+      if (now - restartArm < 3000) { restartArm = 0; el.bRestart.click(); } else { restartArm = now; toast(t('restartSure'), 'info', 3000); }
+    }
+  }
   else if (e.code === 'Enter' && G.state === 'countdown' && tgt !== 'BUTTON') beginShift();
   AUD.init(); AUD.resume();
 });
